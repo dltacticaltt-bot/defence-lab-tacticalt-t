@@ -1,0 +1,627 @@
+# Updated Defence Lab Tactical Website Code
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Defence Lab Tactical</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #0b0b0b;
+      color: #f1f1f1;
+      line-height: 1.7;
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(0,0,0,0.92);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      z-index: 1000;
+      border-bottom: 1px solid #1f1f1f;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .logo-area img {
+      height: 65px;
+      width: auto;
+    }
+
+    .logo-area h2 {
+      color: #39ff14;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 1.1rem;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 20px;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      transition: 0.3s;
+      font-weight: bold;
+    }
+
+    nav ul li a:hover {
+      color: #39ff14;
+    }
+
+    header {
+      background:
+        linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.8)),
+        url('https://images.unsplash.com/photo-1523986371872-9d3ba2e2f642?q=80&w=1600&auto=format&fit=crop') center/cover no-repeat;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .hero {
+      max-width: 900px;
+    }
+
+    .hero img {
+      width: 200px;
+      margin-bottom: 25px;
+      filter: drop-shadow(0 0 10px rgba(57,255,20,0.5));
+    }
+
+    .hero h1 {
+      font-size: 4rem;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      color: #39ff14;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #39ff14;
+      color: #000;
+      padding: 14px 32px;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s ease;
+    }
+
+    .btn:hover {
+      background: #ffffff;
+      transform: scale(1.05);
+    }
+
+    section {
+      padding: 90px 10%;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .section-title h2 {
+      color: #39ff14;
+      font-size: 2.7rem;
+      margin-bottom: 15px;
+      text-transform: uppercase;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 40px;
+      align-items: center;
+    }
+
+    .about-grid img {
+      width: 100%;
+      border-radius: 12px;
+      border: 2px solid #1f1f1f;
+    }
+
+    .content-box {
+      background: #121212;
+      padding: 30px;
+      border-radius: 10px;
+      border: 1px solid #1f1f1f;
+    }
+
+    .content-box h3 {
+      color: #39ff14;
+      margin-bottom: 15px;
+      text-transform: uppercase;
+    }
+
+    .content-box ul {
+      margin-top: 15px;
+      padding-left: 20px;
+    }
+
+    .content-box ul li {
+      margin-bottom: 8px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 25px;
+    }
+
+    .card {
+      background: #141414;
+      padding: 30px;
+      border-radius: 10px;
+      border: 1px solid #222;
+      transition: 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: #39ff14;
+    }
+
+    .card h3 {
+      color: #39ff14;
+      margin-bottom: 15px;
+    }
+
+    .contact {
+      text-align: center;
+    }
+
+    .contact p {
+      margin-bottom: 12px;
+      font-size: 1.1rem;
+    }
+
+    footer {
+      background: #000;
+      text-align: center;
+      padding: 20px;
+      border-top: 1px solid #1f1f1f;
+    }
+
+    @media(max-width: 768px) {
+      nav {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+
+      .hero p {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo-area">
+      <img src="500257411_122100480956877983_1740935940815492092_n.jpg" alt="Defence Lab Tactical Logo">
+      <h2>Defence Lab Tactical</h2>
+    </div>
+
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#mission">Mission</a></li>
+      <li><a href="#programs">Programs</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <header>
+    <div class="hero">
+      <img src="500257411_122100480956877983_1740935940815492092_n.jpg" alt="Defence Lab Tactical Logo">
+
+      <h1>Defence Lab Tactical</h1>
+
+      <p>
+        Professional Tactical Training • Operational Readiness • Security Development
+      </p>
+
+      <a href="#contact" class="btn">Book Training</a>
+    </div>
+  </header>
+
+  <section id="about">
+    <div class="section-title">
+      <h2>About Us</h2>
+    </div>
+
+    <div class="about-grid">
+      <img src="https://images.unsplash.com/photo-1516912481808-3406841bd33c?q=80&w=1400&auto=format&fit=crop" alt="Tactical Team Training">
+
+      <div class="content-box">
+        <p>
+          Defence Lab Tactical is a Trinidad and Tobago-based professional tactical training and security development company specializing in operational readiness, defensive tactics, close-quarter battle (CQB), weapon retention, team movement, situational awareness, and performance-based security training.
+        </p>
+
+        <br>
+
+        <p>
+          Founded by experienced military personnel with over twenty years of operational service within the Trinidad and Tobago Coast Guard, Defence Lab Tactical was established to provide disciplined, professional, and realistic training solutions for military personnel, law enforcement agencies, private security organizations, and civilians seeking advanced security preparedness.
+        </p>
+
+        <br>
+
+        <p>
+          Our approach combines real-world operational experience with structured training methodologies designed to improve confidence, discipline, teamwork, leadership, and tactical decision-making under stress.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="mission">
+    <div class="cards">
+      <div class="card">
+        <h3>Mission Statement</h3>
+        <p>
+          To deliver professional, disciplined, and realistic tactical and security training solutions that enhance operational readiness, leadership, and personal protection capabilities throughout Trinidad and Tobago and the wider Caribbean.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Vision Statement</h3>
+        <p>
+          To become the Caribbean’s leading tactical and security training institution recognized for professionalism, operational excellence, integrity, and elite training standards.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Core Values</h3>
+        <ul>
+          <li>Professionalism</li>
+          <li>Discipline</li>
+          <li>Integrity</li>
+          <li>Leadership</li>
+          <li>Preparedness</li>
+          <li>Accountability</li>
+          <li>Operational Excellence</li>
+          <li>Teamwork</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-title">
+      <h2>Why Choose Defence Lab Tactical</h2>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <h3>Real Operational Experience</h3>
+        <p>Training built on real-world military and tactical operational experience.</p>
+      </div>
+
+      <div class="card">
+        <h3>Professional Instruction</h3>
+        <p>Structured, disciplined, and safety-focused training environment.</p>
+      </div>
+
+      <div class="card">
+        <h3>Caribbean-Based Expertise</h3>
+        <p>Training adapted to the realities and security challenges of Trinidad and Tobago and the wider Caribbean region.</p>
+      </div>
+
+      <div class="card">
+        <h3>Performance-Focused Methodology</h3>
+        <p>Practical training designed to improve confidence, readiness, teamwork, and decision-making.</p>
+      </div>
+
+      <div class="card">
+        <h3>Adaptable Training Solutions</h3>
+        <p>Programs tailored for agencies, organizations, private groups, and civilians.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-title">
+      <h2>Training Philosophy</h2>
+    </div>
+
+    <div class="content-box">
+      <p>
+        At Defence Lab Tactical, we believe training must be realistic, disciplined, and adaptable. Our objective is not only to improve physical capability, but also to develop mental resilience, situational awareness, leadership, and effective decision-making under pressure.
+      </p>
+
+      <br>
+
+      <ul>
+        <li>Safety</li>
+        <li>Discipline</li>
+        <li>Professionalism</li>
+        <li>Confidence Building</li>
+        <li>Team Communication</li>
+        <li>Practical Application</li>
+        <li>Continuous Improvement</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="programs">
+    <div class="section-title">
+      <h2>Tactical Training Programs</h2>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <h3>Tactical Training Programs</h3>
+        <ul>
+          <li>Close Quarter Battle (CQB)</li>
+          <li>Room Clearing Concepts</li>
+          <li>Team Movement & Communication</li>
+          <li>Tactical Decision-Making</li>
+          <li>Operational Readiness Drills</li>
+          <li>Scenario-Based Training</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Defensive Tactics</h3>
+        <ul>
+          <li>Hand-to-Hand Combat</li>
+          <li>Weapon Retention</li>
+          <li>Subject Control Techniques</li>
+          <li>Officer Survival Skills</li>
+          <li>Defensive Response Training</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Security Preparedness Training</h3>
+        <ul>
+          <li>Situational Awareness</li>
+          <li>Active Threat Response</li>
+          <li>Emergency Response Planning</li>
+          <li>Personal Security Awareness</li>
+          <li>Family & Civilian Safety Programs</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Corporate & Executive Protection</h3>
+        <ul>
+          <li>Executive Protection Fundamentals</li>
+          <li>Protective Movement Concepts</li>
+          <li>Security Team Coordination</li>
+          <li>Threat Awareness</li>
+          <li>Corporate Security Workshops</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Maritime Security Concepts</h3>
+        <ul>
+          <li>Maritime Tactical Awareness</li>
+          <li>Vessel Security Concepts</li>
+          <li>Offshore Security Awareness</li>
+          <li>Water Survival Preparedness</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="section-title">
+      <h2>Contact Us</h2>
+      <p>Get in touch to schedule training or request more information.</p>
+    </div>
+
+    <div class="contact">
+      <p><strong>Phone:</strong> +1 (868) 462-6806</p>
+      <p><strong>Email:</strong> dltacticaltt@gmail.com</p>
+      <p><strong>Instagram:</strong> @dltacticaltt</p>
+      <p><strong>Facebook:</strong> Defence Lab Tactical T&T</p>
+
+      <br>
+
+      <a href="https://wa.me/18684626806" class="btn">Message on WhatsApp</a>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Defence Lab Tactical. All Rights Reserved.</p>
+    <!-- Floating WhatsApp Button -->
+  <a href="https://wa.me/18684626806" class="whatsapp-float" target="_blank">
+    WhatsApp
+  </a>
+
+  <!-- Instructor Section -->
+  <section id="instructors">
+    <div class="section-title">
+      <h2>Lead Instructors</h2>
+      <p>Experienced professionals with operational and tactical backgrounds.</p>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <h3>Operational Tactical Instructor</h3>
+        <p>
+          Over 20 years of operational service experience within the Trinidad and Tobago Coast Guard specializing in tactical operations, operational readiness, leadership, and maritime security.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Security Preparedness Specialist</h3>
+        <p>
+          Focused on defensive tactics, team coordination, situational awareness, and civilian preparedness training.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Section -->
+  <section id="gallery">
+    <div class="section-title">
+      <h2>Training Gallery</h2>
+      <p>Snapshots from tactical and operational training environments.</p>
+    </div>
+
+    <div class="gallery-grid">
+      <img src="images/gallery1.jpg" alt="Training Image">
+      <img src="images/gallery2.jpg" alt="Training Image">
+      <img src="images/gallery3.jpg" alt="Training Image">
+      <img src="images/gallery4.jpg" alt="Training Image">
+    </div>
+  </section>
+
+  <!-- Booking Form -->
+  <section id="booking">
+    <div class="section-title">
+      <h2>Course Registration</h2>
+      <p>Register for upcoming tactical training programs.</p>
+    </div>
+
+    <div class="content-box">
+      <form class="booking-form">
+        <input type="text" placeholder="Full Name" required>
+        <input type="email" placeholder="Email Address" required>
+        <input type="tel" placeholder="Phone Number" required>
+
+        <select required>
+          <option value="">Select Training Program</option>
+          <option>CQB</option>
+          <option>Weapon Retention</option>
+          <option>Situational Awareness</option>
+          <option>Executive Protection</option>
+          <option>Maritime Security</option>
+        </select>
+
+        <textarea rows="5" placeholder="Additional Information"></textarea>
+
+        <button type="submit" class="btn">Submit Registration</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Defence Lab Tactical. All Rights Reserved.</p>
+  </footer>
+
+  <style>
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .gallery-grid img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 2px solid #1f1f1f;
+      transition: 0.3s ease;
+    }
+
+    .gallery-grid img:hover {
+      transform: scale(1.03);
+      border-color: #39ff14;
+    }
+
+    .booking-form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .booking-form input,
+    .booking-form select,
+    .booking-form textarea {
+      padding: 14px;
+      background: #0f0f0f;
+      border: 1px solid #333;
+      color: white;
+      border-radius: 5px;
+    }
+
+    .whatsapp-float {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      background: #25D366;
+      color: white;
+      padding: 15px 20px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: bold;
+      z-index: 999;
+      box-shadow: 0 0 15px rgba(0,0,0,0.5);
+    }
+
+    .whatsapp-float:hover {
+      transform: scale(1.05);
+    }
+  </style>
+
+</body>
+</html>
+```
+
+## Main Changes Made
+
+* Added your uploaded company logo throughout the website.
+* Replaced the original background image with a more tactical/military-style image.
+* Expanded the About Us section with your full company information.
+* Added Mission Statement and Vision Statement sections.
+* Added Core Values section.
+* Added Why Choose Defence Lab Tactical section.
+* Added Training Philosophy section.
+* Added all Tactical Training Programs and service categories.
+* Improved styling for a more professional tactical appearance.
+* Enhanced layout responsiveness for mobile devices.
+
+## Important
+
+Place the logo image file:
+
+`500257411_122100480956877983_1740935940815492092_n.jpg`
+
+in the same folder as your HTML file so the logo displays correctly.
